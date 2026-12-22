@@ -340,10 +340,38 @@
       text-align: center;
     }
 
+    .demo {
+      width: min(100%, 235px, 32vh);
+      aspect-ratio: 282 / 240;
+      overflow: hidden;
+      border-radius: 8px;
+      margin: 12px auto 0;
+      background: #edf6f2;
+    }
+
+    .demo img {
+      display: block;
+      width: 500%;
+      max-width: none;
+      height: 400%;
+    }
+
+    #median-high .demo {
+      width: min(100%, 200px, 25vh);
+    }
+
+    .arms-guide {
+      display: block;
+      width: min(100%, 336px);
+      margin: 6px auto 0;
+      background: #edf6f2;
+      border-radius: 8px;
+    }
+
     .coach-visual {
       position: relative;
-      height: 58px;
-      margin-top: 14px;
+      height: 26px;
+      margin-top: 8px;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: linear-gradient(90deg, #f8fafc 0%, #edf6f2 50%, #f8fafc 100%);
@@ -363,9 +391,9 @@
     .coach-marker {
       position: absolute;
       left: calc(10% + (80% * var(--phase-progress, 0)));
-      top: 10px;
-      width: 36px;
-      height: 36px;
+      top: 2px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: var(--blue);
       box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
@@ -465,6 +493,14 @@
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .coach-marker, .coach-progress span { transition: none; }
+    }
+
+    @media (max-width: 480px) {
+      .coach-cue { min-height: 4.5em; }
+    }
+
     @media (max-width: 760px) {
       .app {
         display: block;
@@ -519,7 +555,7 @@
     <main class="main">
       <section id="overview">
         <h1>Medial Elbow Pain Program</h1>
-        <p class="lede">A click-through guide extracted from Hooper's Beta's medial elbow pain video. Use the buttons on each exercise to load the original video at that section.</p>
+        <p class="lede">Follow the timed demos from Hooper’s Beta or choose Watch section for the full explanation. The timers give an example pace. Pause whenever you need more time.</p>
         <div class="meta" aria-label="Video metadata">
           <span class="pill">Stretches: 09:24-13:20</span>
           <span class="pill">Nerve glides: 13:20-18:35</span>
@@ -565,10 +601,10 @@
             <span class="tag">09:39-10:20</span>
           </div>
           <ol>
-            <li>Start with the elbow gently bent.</li>
-            <li>Pull the fingers back until you feel a gentle forearm stretch.</li>
-            <li>Keep that stretch level while straightening the elbow.</li>
-            <li>Bend the elbow fully again and repeat smoothly.</li>
+            <li>Bend one elbow and hold your hand in front of you, palm facing away and fingers pointing up.</li>
+            <li>Wrap your other hand over the fingers and gently draw them toward you until you feel a mild forearm stretch.</li>
+            <li>Slowly straighten the elbow. Ease the pull on your fingers to keep the stretch just as light.</li>
+            <li>Bend the elbow again, keeping the same gentle stretch. That completes one rep.</li>
           </ol>
           <p class="dose"><strong>Dosage:</strong> 2-3 sets of 3-5 reps. One rep means one time with the elbow straight and one time with the elbow bent. Hold each position for 3-5 seconds. Do this multiple times per day as tolerated, keeping discomfort or pain at or below 2/10.</p>
           <div class="actions">
@@ -585,12 +621,12 @@
             <span class="tag">10:42-11:56</span>
           </div>
           <ol>
-            <li>Place the hand and forearm on a wall with shoulder and elbow at 90 degrees.</li>
-            <li>Stagger the feet.</li>
-            <li>Lean forward and rotate away until the pec or front shoulder stretches.</li>
-            <li>Drive gently with the back foot instead of hanging on the shoulder.</li>
+            <li>Stand beside a wall. Rest your forearm against it with your elbow level with your shoulder and fingers pointing up.</li>
+            <li>Bend the elbow to a right angle and place one foot ahead of the other.</li>
+            <li>Push gently through the back foot to lean forward. Turn your chest away from the wall.</li>
+            <li>Stop at a mild stretch across the chest or front of the shoulder. Keep your weight on your feet.</li>
           </ol>
-          <p class="dose"><strong>Dosage:</strong> 1 set of 2-3 reps per arm at 90 degrees. Hold each rep for roughly 20-30 seconds. Do this multiple times per day as tolerated, keeping discomfort or pain at or below 2/10. If tingling starts earlier, stop there and let the arm settle.</p>
+          <p class="dose"><strong>Dosage:</strong> 1 set of 2-3 reps per arm at 90 degrees. Hold each rep for 20–30 seconds. The timer alternates arms. Repeat the left–right round 2–3 times in total. Do this multiple times per day as tolerated, keeping discomfort or pain at or below 2/10. If tingling starts earlier, stop there and let the arm settle.</p>
           <div class="actions">
             <button class="clip-button" data-title="Pec 90/90 Stretch" data-time="10:42-11:56">Watch section</button>
           </div>
@@ -605,12 +641,12 @@
             <span class="tag">11:56-13:10</span>
           </div>
           <ol>
-            <li>Slide the hand higher so the shoulder is around 120 degrees.</li>
-            <li>The forearm may come off the wall.</li>
-            <li>Lean forward and rotate away.</li>
-            <li>Look for a mild stretch in the chest or front shoulder.</li>
+            <li>Start in the 90/90 position with your feet staggered.</li>
+            <li>Slide your hand up the wall until your upper arm points about 30° above shoulder height (120° from your side).</li>
+            <li>Keep your hand on the wall. Let your forearm lift away if it needs to.</li>
+            <li>Lean forward and turn your chest away until you feel a mild stretch at the front of the shoulder or chest.</li>
           </ol>
-          <p class="dose"><strong>Dosage:</strong> 1 set of 2-3 reps per arm at 120 degrees. Hold each rep for roughly 20-30 seconds. Do this multiple times per day as tolerated, keeping discomfort or pain at or below 2/10. Avoid pain, numbness, or sharp tingling.</p>
+          <p class="dose"><strong>Dosage:</strong> 1 set of 2-3 reps per arm at 120 degrees. Hold each rep for 20–30 seconds. The timer alternates arms. Repeat the left–right round 2–3 times in total. Do this multiple times per day as tolerated, keeping discomfort or pain at or below 2/10. Avoid pain, numbness, or sharp tingling.</p>
           <div class="actions">
             <button class="clip-button" data-title="Pec 120 Stretch" data-time="11:56-13:10">Watch section</button>
           </div>
@@ -624,17 +660,17 @@
           <div class="exercise-header">
             <div>
               <span class="phase-label">Median nerve</span>
-              <h3>Hands Low: Floss Plus Tension</h3>
+              <h3>Hands Low: Palms Down</h3>
             </div>
             <span class="tag">13:55-15:20</span>
           </div>
           <ol>
-            <li>Start with elbows flexed and fingers curled into loose fists.</li>
-            <li>Straighten the elbows, straighten the fingers, and point the palms back behind you.</li>
-            <li>Look to one side, then the other.</li>
-            <li>Let one arm tension while the other flosses, then switch.</li>
+            <li>Face forward with elbows bent and hands in loose fists.</li>
+            <li>Reach both arms down and slightly out. Open your hands, palms toward the floor and fingertips pointing behind you.</li>
+            <li>Turn your head to the left. You may feel a light stretch in the right arm.</li>
+            <li>Face forward, bend your elbows and relax your hands. Repeat looking right.</li>
           </ol>
-          <p class="dose"><strong>Dosage:</strong> 1-2 sets of 3-4 reps. Start 2-3 times per week, then build toward 4-5 times per week as tolerated. Keep discomfort or pain at or below 2/10. Reduce intensity by relaxing the fingers, bending the elbows slightly, or using less head motion.</p>
+          <p class="dose"><strong>Dosage:</strong> 1-2 sets of 3-4 reps. One rep covers both sides. Start 2-3 times per week, then build toward 4-5 times per week as tolerated. Keep discomfort or pain at or below 2/10. Reduce intensity by relaxing the fingers, bending the elbows slightly, or using less head motion.</p>
           <div class="actions">
             <button class="clip-button" data-title="Median Nerve, Hands Low" data-time="13:55-15:20">Watch section</button>
           </div>
@@ -644,17 +680,17 @@
           <div class="exercise-header">
             <div>
               <span class="phase-label">Median nerve</span>
-              <h3>Hands High: Floss Plus Tension</h3>
+              <h3>Hands High: Arms Out</h3>
             </div>
             <span class="tag">15:21-16:10</span>
           </div>
           <ol>
-            <li>Start with elbows bent and hands relaxed by your sides.</li>
-            <li>Straighten the elbows.</li>
-            <li>Extend the fingers upward as high as comfortable.</li>
-            <li>Rotate the head side to side.</li>
+            <li>Raise your elbows out to the sides at shoulder height. Bend them and let your hands hang loosely.</li>
+            <li>Reach both arms out to the sides. Keep your shoulders down and lift your fingertips toward the ceiling, palms facing out.</li>
+            <li>Turn your head left as you reach. Keep the stretch in the right arm light.</li>
+            <li>Face forward and bend your elbows to relax your hands. Repeat looking right.</li>
           </ol>
-          <p class="dose"><strong>Dosage:</strong> 1-2 sets of 3-4 reps. Start 2-3 times per week, then build toward 4-5 times per week as tolerated. Keep discomfort or pain at or below 2/10. Use less finger height or elbow range if symptoms climb.</p>
+          <p class="dose"><strong>Dosage:</strong> 1-2 sets of 3-4 reps. One rep covers both sides. Start 2-3 times per week, then build toward 4-5 times per week as tolerated. Keep discomfort or pain at or below 2/10. Use less finger height or elbow range if symptoms climb.</p>
           <div class="actions">
             <button class="clip-button" data-title="Median Nerve, Hands High" data-time="15:21-16:10">Watch section</button>
           </div>
@@ -669,10 +705,10 @@
             <span class="tag">16:28-18:06</span>
           </div>
           <ol>
-            <li>Level 1: hands together, lower them until you feel a light stretch, then move in and out.</li>
-            <li>Level 2: hold the lowered-hand position and look left and right.</li>
-            <li>Level 3: slide the hands toward one side, then the other.</li>
-            <li>Level 4: combine hand sliding with head movement, looking away from the glide direction.</li>
+            <li>Level 1 (guided below). Look straight ahead. Bring your palms together under your chin, fingers up. Lower them until you feel a light stretch, then raise them again.</li>
+            <li>Level 2. Keep your palms together in the lower position and slowly look left, then right.</li>
+            <li>Level 3. Face forward and slide your joined hands left and right at the lower height.</li>
+            <li>Level 4. Slide your hands left as you look right, then slide right as you look left.</li>
           </ol>
           <p class="dose"><strong>Dosage:</strong> 1-2 sets of 3-4 reps. Start 2-3 times per week, then build toward 4-5 times per week as tolerated. Keep discomfort or pain at or below 2/10. Use the lowest level that creates a gentle stretch around the elbow, forearm, palm, ring finger, or pinky.</p>
           <div class="actions">
@@ -683,7 +719,7 @@
 
       <section id="loading">
         <h2>Loading Supersets</h2>
-        <p>Use these as controlled tissue loading, not a max-strength workout. Keep the 24-hour response calm.</p>
+        <p>Finish all rounds of the first pair before starting the second. Choose weights that leave you able to do two more reps. Check how your elbow feels over the next 24 hours.</p>
 
         <article class="exercise" id="superset-1" data-timer-id="superset-1">
           <div class="exercise-header">
@@ -694,10 +730,10 @@
             <span class="tag">19:10-21:37</span>
           </div>
           <ol>
-            <li>For pronation, use a hammer, broomstick, PVC pipe, cable, or similar offset load.</li>
-            <li>Open the hand and let the weight lower to a comfortable position.</li>
-            <li>Rotate through available pronation range without losing control.</li>
-            <li>For wrist flexion, support the forearm, move from extension into flexion, and keep the motion even.</li>
+            <li>For forearm rotation, bend your elbow about 90° at your side. Grip a light hammer with the head above your thumb, or use a cable as shown.</li>
+            <li>Keep your grip secure. Slowly turn your palm upward, letting the weight tip outward.</li>
+            <li>Rotate your forearm to bring your palm toward the floor. Keep your elbow still and use only a comfortable range.</li>
+            <li>For wrist curls, rest your forearm palm up with your hand just past the edge of the support. Lower the weight at the wrist, then curl it back toward you.</li>
           </ol>
           <p class="dose"><strong>Dosage:</strong> Perform this superset 2-3 rounds. Do 8-10 reps of forearm pronation, then 8-10 reps of wrist flexion. Rest briefly or do a stretch/nerve mobilization between rounds. Start with 2 rounds per session, 2-3 times per week, then add a third round as tolerated. Keep about 2 reps in reserve and discomfort or pain at or below 2/10.</p>
           <div class="actions">
@@ -714,10 +750,10 @@
             <span class="tag">21:37-22:54</span>
           </div>
           <ol>
-            <li>For curls, start thumbs-forward and supinate as you curl up.</li>
-            <li>Use both arms together or alternate.</li>
-            <li>For finger curls, let dumbbells roll down through the fingers until near the end of pinky range.</li>
-            <li>Curl back into a fist without turning it into wrist flexion.</li>
+            <li>For biceps curls, hold the weights by your sides with thumbs pointing forward.</li>
+            <li>Bend your elbows, turning your palms toward your shoulders as you lift. Reverse the turn as you lower. Curl together or alternate arms.</li>
+            <li>For finger curls, let your arms hang at your sides. Slowly loosen your grip so the handles roll toward your fingertips.</li>
+            <li>Before the handles slip past your little fingers, close your hands into fists. Keep your wrists still.</li>
           </ol>
           <p class="dose"><strong>Dosage:</strong> Perform this superset 2-3 rounds. Do 8-10 reps of biceps curls, then 8-10 reps of finger curls. Rest briefly or do a stretch/nerve mobilization between rounds. Start with 2 rounds per session, 2-3 times per week, then add a third round as tolerated. Keep about 2 reps in reserve and discomfort or pain at or below 2/10.</p>
           <div class="actions">
@@ -758,6 +794,28 @@
     </aside>
   </div>
 
+  <template id="arms-template">
+    <svg class="arms-guide" viewBox="0 0 320 120" aria-hidden="true"
+         fill="none" stroke="#204254" stroke-width="10" stroke-linecap="round">
+      <path d="M139 119 L135 90 Q160 80 185 90 L181 119" fill="#204254"/>
+      <path d="M160 85 V68"/>
+      <circle cx="160" cy="54" r="16" fill="#204254"/>
+      <circle data-nose cx="160" cy="54" r="4" fill="white" stroke="none"/>
+      <g id="guide-arm">
+        <path d="M185 89 H242"/>
+        <g data-forearm>
+          <path d="M242 89 H300"/>
+          <circle cx="242" cy="89" r="4" fill="#fff" stroke="none"/>
+          <g data-hand stroke="#08775e" stroke-width="4">
+            <path d="M300 89 H313" stroke-width="11"/>
+            <path d="M311 85 H325 M311 89 H328 M311 93 H324 M307 86 L314 79"/>
+          </g>
+        </g>
+      </g>
+      <use href="#guide-arm" transform="translate(320 0) scale(-1 1)"/>
+    </svg>
+  </template>
+
   <template id="coach-template">
     <section class="coach-panel" aria-label="Guided exercise timer">
       <div class="coach-top">
@@ -767,6 +825,7 @@
         </div>
         <div class="coach-time" data-role="coach-time">0:00</div>
       </div>
+      <div class="demo" aria-hidden="true"><img loading="lazy" alt=""></div>
       <div class="coach-visual" aria-hidden="true">
         <div class="coach-marker" data-role="coach-marker"></div>
         <div class="coach-progress"><span data-role="coach-progress"></span></div>
@@ -781,7 +840,7 @@
     </section>
   </template>
 
-  <script type="module" src="./exercise-timers.js?v=transitions-1"></script>
+  <script type="module" src="./exercise-timers.js?v=motion-2"></script>
   <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const VIDEO_ID = "fuFyPHI4he4";

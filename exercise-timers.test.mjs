@@ -29,7 +29,7 @@ test("every movement embeds a guided timer panel", () => {
   assert.match(html, /class="coach-panel"/);
   assert.match(html, /class="coach-button"[^>]*data-action="start"/);
   assert.match(html, /class="coach-button"[^>]*data-action="reset"/);
-  assert.match(html, /type="module" src="\.\/exercise-timers\.js\?v=transitions-1"/);
+  assert.match(html, /type="module" src="\.\/exercise-timers\.js\?v=motion-2"/);
 });
 
 test("position-changing movements include short transition phases before holds", () => {
@@ -89,4 +89,53 @@ test("transition phases move the marker opposite the normal hold direction", () 
   assert.equal(markerProgressForPhase({ kind: "transition" }, 0.25), 0.75);
   assert.equal(markerProgressForPhase({ kind: "hold" }, 0.25), 0.25);
   assert.equal(markerProgressForPhase({}, 1), 1);
+});
+
+test("demo frames track movements, stay still on holds and switch at rest", () => {
+  const pose = timers.demoPose;
+  for (const id of exerciseIds) {
+    TIMER_PLANS[id].phases.forEach((phase, i) => {
+      const first = pose(id, i, 0);
+      const last = pose(id, i, 1);
+      assert.ok(readFileSync(new URL(`./demos/${first.name}.jpg`, import.meta.url)).length);
+      if (phase.label === "Switch exercise" ||
+          (!id.startsWith("superset") && !phase.kind)) assert.deepEqual(first, last);
+      else assert.notEqual(first.frame, last.frame);
+    });
+  }
+  assert.equal(pose("pec-90", 3, 1).mirror, true);
+  assert.equal(pose("median-high", 0, 1).frame, 19);
+  assert.equal(pose("median-high", 2, 1).frame, 0);
+  assert.equal(pose("superset-1", 20, 0).name, "wrist");
+  assert.equal(pose("superset-2", 21, 1).name, "fingers");
+});
+
+test("demo frames stay in bounds and follow the direction of each lift", () => {
+  for (const id of exerciseIds) {
+    TIMER_PLANS[id].phases.forEach((phase, i) => {
+      for (const p of [-1, 0, 0.5, 1, 2]) {
+        const { frame } = timers.demoPose(id, i, p);
+        assert.ok(Number.isInteger(frame) && frame >= 0 && frame < 20);
+      }
+    });
+  }
+  for (const [id, index, from, to] of [
+    ["flexor", 0, 0, 19],
+    ["flexor", 2, 19, 0],
+    ["ulnar", 2, 19, 0],
+    ["superset-1", 0, 0, 19],
+    ["superset-1", 21, 0, 19],
+    ["superset-2", 0, 0, 19],
+    ["superset-2", 21, 19, 0],
+  ]) {
+    assert.equal(timers.demoPose(id, index, 0).frame, from);
+    assert.equal(timers.demoPose(id, index, 1).frame, to);
+  }
+});
+
+test("wide arms guide bends through center and extends on both sides", () => {
+  assert.equal(timers.armReach(0), 1);
+  assert.equal(timers.armReach(10), 0);
+  assert.equal(timers.armReach(19), 1);
+  assert.ok(timers.armReach(8) > 0 && timers.armReach(8) < 1);
 });

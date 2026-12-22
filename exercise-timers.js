@@ -69,13 +69,13 @@ export const TIMER_PLANS = {
       5,
       4,
       {
-        moveLabel: "Move straight",
+        moveLabel: "Straighten elbow",
         moveCue: "Take a moment to straighten the elbow without increasing the stretch.",
         label: "Hold straight",
         cue: "Hold the elbow straight with the same gentle forearm stretch.",
       },
       {
-        moveLabel: "Move bent",
+        moveLabel: "Bend elbow",
         moveCue: "Bend the elbow back to the start position smoothly.",
         label: "Hold bent",
         cue: "Hold the bent position without increasing stretch intensity.",
@@ -84,12 +84,12 @@ export const TIMER_PLANS = {
   },
   "pec-90": {
     title: "One 90/90 round",
-    ready: "Set the arm at 90/90. Hold a mild stretch only.",
-    done: "Round complete. Repeat 2-3 reps per arm if symptoms stay calm.",
+    ready: "Left forearm on the wall, elbow at shoulder height. Stagger your feet.",
+    done: "Round complete. Aim for 2-3 total reps per arm if symptoms stay calm.",
     phases: [
       transitionPhase(
         "Move into left",
-        "Lean and rotate into the left-side stretch position.",
+        "Lean forward and turn your chest to the right.",
       ),
       {
         label: "Left hold",
@@ -109,12 +109,12 @@ export const TIMER_PLANS = {
   },
   "pec-120": {
     title: "One 120-degree round",
-    ready: "Slide the hand higher than 90 degrees. Keep the stretch mild.",
-    done: "Round complete. Repeat 2-3 reps per arm if symptoms stay calm.",
+    ready: "Slide your left hand up the wall, upper arm above shoulder height.",
+    done: "Round complete. Aim for 2-3 total reps per arm if symptoms stay calm.",
     phases: [
       transitionPhase(
         "Move into left",
-        "Lean and rotate into the left-side stretch position.",
+        "Lean forward and turn your chest to the right.",
       ),
       {
         label: "Left hold",
@@ -133,43 +133,43 @@ export const TIMER_PLANS = {
     ],
   },
   "median-low": {
-    title: "8 slow side-to-side reps",
-    ready: "Start with elbows flexed and fingers in loose fists.",
+    title: "4 left–right reps",
+    ready: "Bend your elbows and make loose fists.",
     done: "Set complete. Build frequency only if symptoms settle quickly.",
     phases: makeAlternatingPhases(
       8,
       4,
       {
         moveLabel: "Move left",
-        moveCue: "Turn the head left and settle into a gentle range.",
+        moveCue: "Relax through center. Reach down, palms down, and look left.",
         label: "Look left",
-        cue: "Straighten the fingers and turn left. One arm tensions while the other flosses.",
+        cue: "Fingers point behind you. Keep the stretch light in your right arm.",
       },
       {
         moveLabel: "Move right",
-        moveCue: "Turn the head right and keep the range easy.",
+        moveCue: "Bend your elbows, then reach down as you look right.",
         label: "Look right",
-        cue: "Turn right with the same easy range. Relax fingers or elbows if intensity climbs.",
+        cue: "Palms down. Soften your elbows if the stretch feels too strong.",
       },
       3,
     ),
   },
   "median-high": {
-    title: "8 smooth head turns",
-    ready: "Start elbows bent, hands relaxed by your sides.",
+    title: "4 left–right reps",
+    ready: "Elbows out at shoulder height. Relax your hands.",
     done: "Set complete. Stay gentle before adding more sets or days.",
     phases: makeAlternatingPhases(
       8,
       4,
       {
         moveLabel: "Move left",
-        moveCue: "Raise the fingers as tolerated and turn the head left.",
+        moveCue: "Relax through center. Reach out, fingers up, and look left.",
         label: "Look left",
         cue: "Straighten the elbows, raise the fingers, and turn left.",
       },
       {
         moveLabel: "Move right",
-        moveCue: "Turn the head right while keeping the fingers at an easy height.",
+        moveCue: "Bend your elbows, then reach out as you look right.",
         label: "Look right",
         cue: "Turn right smoothly. Lower the fingers if symptoms climb.",
       },
@@ -177,23 +177,23 @@ export const TIMER_PLANS = {
     ),
   },
   "ulnar": {
-    title: "8 ulnar glides",
-    ready: "Use the lowest level that creates a light stretch.",
+    title: "Level 1 · 4 glides",
+    ready: "Palms together under your chin. Look straight ahead.",
     done: "Set complete. Reduce range next time if symptoms linger.",
     phases: makeAlternatingPhases(
       8,
       4,
       {
-        moveLabel: "Move left",
-        moveCue: "Move the hands left or lower them slightly into position.",
-        label: "Glide left",
-        cue: "Move hands left or lower them slightly. Keep the sensation light.",
+        moveLabel: "Lower hands",
+        moveCue: "Keep palms together. Lower only to a light stretch.",
+        label: "Low position",
+        cue: "Keep looking forward. Ease up if the stretch increases.",
       },
       {
-        moveLabel: "Move right",
-        moveCue: "Move the hands right or return through center into position.",
-        label: "Glide right",
-        cue: "Move hands right or return through center. Avoid numbness or sharp tingling.",
+        moveLabel: "Raise hands",
+        moveCue: "Bring your hands back toward your chin.",
+        label: "Relax",
+        cue: "Keep your palms together and let the stretch ease.",
       },
     ),
   },
@@ -206,28 +206,28 @@ export const TIMER_PLANS = {
         10,
         2,
         {
-          label: "Pronate down",
-          cue: "Let the offset load rotate only through a controlled range.",
+          label: "Palm up",
+          cue: "Keep your grip secure and slowly turn the palm upward.",
         },
         {
-          label: "Pronate up",
-          cue: "Return smoothly without shoulder or wrist compensation.",
+          label: "Rotate inward",
+          cue: "Turn the palm toward the floor. Keep the elbow still.",
         },
       ),
       {
-        ...transitionPhase("Switch exercise", "Set the forearm support for wrist flexion."),
+        ...transitionPhase("Switch exercise", "Rest your forearm palm up. Let the hand clear the edge."),
         seconds: 15,
       },
       ...makeRepPhases(
         10,
         2,
         {
-          label: "Flex down",
-          cue: "Lower into wrist extension under control.",
+          label: "Lower wrist",
+          cue: "Keep your palm up and slowly lower the weight at the wrist.",
         },
         {
-          label: "Flex up",
-          cue: "Curl into wrist flexion evenly without rushing.",
+          label: "Curl wrist",
+          cue: "Curl the weight toward you. Keep the forearm on the support.",
         },
       ),
     ],
@@ -242,7 +242,7 @@ export const TIMER_PLANS = {
         2,
         {
           label: "Curl up",
-          cue: "Curl while supinating so the palm turns inward or upward.",
+          cue: "Turn the palm toward your shoulder as you lift.",
         },
         {
           label: "Lower down",
@@ -258,11 +258,11 @@ export const TIMER_PLANS = {
         2,
         {
           label: "Open fingers",
-          cue: "Let the dumbbells roll down toward the end of your finger range.",
+          cue: "Let the handles roll toward your fingertips. Keep your grip.",
         },
         {
           label: "Close fingers",
-          cue: "Curl back into a fist without turning it into wrist flexion.",
+          cue: "Close your fingers into a fist. Keep your wrists still.",
         },
       ),
     ],
@@ -285,9 +285,63 @@ export function markerProgressForPhase(phase, progress) {
   return phase.kind === "transition" ? 1 - clamped : clamped;
 }
 
+// Each 5 × 4 sheet contains one movement sampled from source.mp4.
+// Drive the frame directly from the timer so pauses and holds freeze the demo.
+export function demoPose(id, index, progress) {
+  const p = clampProgress(progress);
+  const pair = {
+    "superset-1": ["pronation", "wrist"],
+    "superset-2": ["curl", "fingers"],
+  }[id];
+  if (pair) {
+    const change = TIMER_PLANS[id].phases.findIndex(phase => phase.kind === "transition");
+    const second = index >= change;
+    const repIndex = second ? index - change - 1 : index;
+    const name = pair[Number(second)];
+    const amount = index === change ? 0 : repIndex % 2 ? 1 - p : p;
+    // The finger close-up was filmed from open grip to closed fist.
+    return { name, frame: Math.round(19 * (name === "fingers" ? 1 - amount : amount)) };
+  }
+
+  const amount = index % 2 ? 1 : p;
+  const returning = index % 4 >= 2;
+  if (id.startsWith("pec-")) {
+    return { name: id, frame: Math.round(19 * amount), mirror: returning };
+  }
+  // Median glides pass through relaxed arms in the middle of the sheet.
+  const start = index === 0 && id.startsWith("median-") ? 10 : 0;
+  const frame = returning ? 19 * (1 - amount) : start + (19 - start) * amount;
+  return { name: id, frame: Math.round(frame) };
+}
+
+// In the hands-high footage the elbows bend over frames 6–10
+// and straighten again over frames 13–17.
+export function armReach(frame) {
+  return clampProgress(Math.max(10 - frame, frame - 13) / 4);
+}
+
+function createArmsGuide(demo) {
+  const guide = document.querySelector("#arms-template").content.firstElementChild.cloneNode(true);
+  demo.after(guide);
+  const forearm = guide.querySelector("[data-forearm]");
+  const hand = guide.querySelector("[data-hand]");
+  const nose = guide.querySelector("[data-nose]");
+  return (frame) => {
+    const reach = armReach(frame);
+    const angle = -108 * (1 - reach);
+    forearm.setAttribute("transform", `rotate(${angle} 242 89)`);
+    hand.setAttribute("transform", `rotate(${-230 + 140 * reach - angle} 300 89)`);
+    nose.setAttribute("cx", 160 + 14 * clampProgress(Math.abs(frame - 11) / 6) * Math.sign(frame - 11));
+  };
+}
+
 class ExerciseTimer {
-  constructor(panel, plan) {
+  constructor(panel, plan, id) {
     this.panel = panel;
+    this.id = id;
+    this.demo = panel.querySelector(".demo img");
+    if (id === "median-high") this.drawArms = createArmsGuide(this.demo.parentElement);
+    this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     this.plan = plan;
     this.phaseIndex = 0;
     this.phaseElapsed = 0;
@@ -318,7 +372,22 @@ class ExerciseTimer {
     this.resetButton.addEventListener("click", () => this.reset());
   }
 
+  renderDemo(progress, ready = false) {
+    const pose = demoPose(this.id, this.phaseIndex,
+      this.reducedMotion.matches && !ready ? 1 : progress);
+    if (this.demo.dataset.name !== pose.name) {
+      this.demo.dataset.name = pose.name;
+      this.demo.src = new URL(`./demos/${pose.name}.jpg`, import.meta.url);
+    }
+    this.drawArms?.(pose.frame);
+    const x = (pose.frame % 5) * 20;
+    const y = Math.floor(pose.frame / 5) * 25;
+    this.demo.style.transform = `translate(-${x}%, -${y}%)`;
+    this.demo.parentElement.style.transform = pose.mirror ? "scaleX(-1)" : "";
+  }
+
   renderReady() {
+    this.renderDemo(0, true);
     this.title.textContent = this.plan.title;
     this.time.textContent = formatSeconds(this.totalSeconds);
     this.phase.textContent = "Ready";
@@ -329,7 +398,7 @@ class ExerciseTimer {
 
   start() {
     if (this.running) return;
-    if (this.totalElapsed >= this.totalSeconds) {
+    if (this.phaseIndex >= this.plan.phases.length) {
       this.reset();
     }
     this.running = true;
@@ -339,6 +408,7 @@ class ExerciseTimer {
   }
 
   pause() {
+    if (!this.running) return;
     this.running = false;
     this.startButton.textContent = "Start";
     window.cancelAnimationFrame(this.frame);
@@ -347,6 +417,7 @@ class ExerciseTimer {
 
   reset() {
     this.pause();
+    this.startButton.textContent = "Start";
     this.phaseIndex = 0;
     this.phaseElapsed = 0;
     this.totalElapsed = 0;
@@ -401,6 +472,7 @@ class ExerciseTimer {
     const phaseProgress = phase.seconds === 0 ? 1 : this.phaseElapsed / phase.seconds;
     const totalProgress = this.totalSeconds === 0 ? 1 : this.totalElapsed / this.totalSeconds;
 
+    this.renderDemo(phaseProgress);
     this.time.textContent = formatSeconds(remaining);
     this.phase.textContent = phase.label;
     this.cue.textContent = phase.cue;
@@ -425,7 +497,7 @@ export function initializeExerciseTimers(root = document) {
     const panel = cloneTemplate();
     const actions = exercise.querySelector(".actions");
     exercise.insertBefore(panel, actions);
-    new ExerciseTimer(panel, plan);
+    new ExerciseTimer(panel, plan, exercise.dataset.timerId);
   });
 }
 
