@@ -29,7 +29,7 @@ test("every movement embeds a guided timer panel", () => {
   assert.match(html, /class="coach-panel"/);
   assert.match(html, /class="coach-button"[^>]*data-action="start"/);
   assert.match(html, /class="coach-button"[^>]*data-action="reset"/);
-  assert.match(html, /type="module" src="\.\/exercise-timers\.js\?v=motion-2"/);
+  assert.match(html, /type="module" src="\.\/exercise-timers\.js\?v=motion-3"/);
 });
 
 test("position-changing movements include short transition phases before holds", () => {
@@ -138,4 +138,17 @@ test("wide arms guide bends through center and extends on both sides", () => {
   assert.equal(timers.armReach(10), 0);
   assert.equal(timers.armReach(19), 1);
   assert.ok(timers.armReach(8) > 0 && timers.armReach(8) < 1);
+});
+
+test("ulnar levels start centered, alternate sides and use separate demos", () => {
+  for (const level of [2, 3, 4]) {
+    const id = "ulnar-" + level;
+    const plan = TIMER_PLANS[id];
+    assert.equal(totalPlanSeconds(plan), 48);
+    assert.match(plan.title, new RegExp("Level " + level));
+    assert.ok(readFileSync(new URL(`./demos/${id}.jpg`, import.meta.url)).length);
+    assert.deepEqual(timers.demoPose(id, 0, 0), { name: id, frame: 10 });
+    assert.equal(timers.demoPose(id, 1, 0).frame, 19);
+    assert.equal(timers.demoPose(id, 3, 1).frame, 0);
+  }
 });

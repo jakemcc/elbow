@@ -60,6 +60,21 @@ const makeRepPhases = (reps, seconds, first, second) =>
     },
   ]).flat();
 
+function ulnarSidePlan(level, title, ready, move, cue) {
+  const side = (direction, opposite) => ({
+    moveLabel: move + " " + direction,
+    moveCue: cue(direction, opposite),
+    label: move + " " + direction,
+    cue: cue(direction, opposite),
+  });
+  return {
+    title: `Level ${level} · ${title}`,
+    ready,
+    done: "Four left–right reps complete. Rest and let your arms relax.",
+    phases: makeAlternatingPhases(8, 4, side("left", "right"), side("right", "left")),
+  };
+}
+
 export const TIMER_PLANS = {
   "flexor": {
     title: "5 guided reps",
@@ -197,6 +212,15 @@ export const TIMER_PLANS = {
       },
     ),
   },
+  "ulnar-2": ulnarSidePlan(2, "Head turns",
+    "Lower your joined hands to a light stretch. Keep them still as you turn your head.",
+    "Look", direction => `Look ${direction}. Keep your palms together and centered.`),
+  "ulnar-3": ulnarSidePlan(3, "Hand slides",
+    "Lower your joined hands. Look straight ahead as you slide them side to side.",
+    "Slide", direction => `Slide both hands ${direction}. Keep looking forward.`),
+  "ulnar-4": ulnarSidePlan(4, "Opposite directions",
+    "Lower your joined hands. Slide them one way and look the other. Start small.",
+    "Hands", (direction, opposite) => `Slide your hands ${direction} and look ${opposite}. Keep the stretch light.`),
   "superset-1": {
     title: "10 + 10 controlled reps",
     ready: "Use a light load and keep about 2 reps in reserve.",
@@ -308,8 +332,8 @@ export function demoPose(id, index, progress) {
   if (id.startsWith("pec-")) {
     return { name: id, frame: Math.round(19 * amount), mirror: returning };
   }
-  // Median glides pass through relaxed arms in the middle of the sheet.
-  const start = index === 0 && id.startsWith("median-") ? 10 : 0;
+  // Side-to-side demos start at the center of the sheet.
+  const start = index === 0 && (id.startsWith("median-") || id.startsWith("ulnar-")) ? 10 : 0;
   const frame = returning ? 19 * (1 - amount) : start + (19 - start) * amount;
   return { name: id, frame: Math.round(frame) };
 }
@@ -372,9 +396,36 @@ class ExerciseTimer {
     this.resetButton.addEventListener("click", () => this.reset());
   }
 
+  selectLevel(id) {
+    this.id = id;
+    this.plan = TIMER_PLANS[id];
+    this.totalSeconds = totalPlanSeconds(this.plan);
+    this.reset();
+    if (this.reducedMotion.matches) return;
+
+    // Preview one cycle without changing the countdown or rep counter.
+    const start = performance.now();
+    const preview = now => {
+      const t = (now - start) / 1000;
+      if (t >= 4) return this.renderReady();
+      const center = id === "ulnar" ? 0 : 10;
+      const frame = t < 1 ? center + (19 - center) * t
+        : t < 3 ? 19 * (3 - t) / 2
+        : center * (t - 3);
+      this.showPose({ name: id, frame: Math.round(frame) });
+      this.phase.textContent = "Preview";
+      this.frame = window.requestAnimationFrame(preview);
+    };
+    this.frame = window.requestAnimationFrame(preview);
+  }
+
   renderDemo(progress, ready = false) {
     const pose = demoPose(this.id, this.phaseIndex,
       this.reducedMotion.matches && !ready ? 1 : progress);
+    this.showPose(pose);
+  }
+
+  showPose(pose) {
     if (this.demo.dataset.name !== pose.name) {
       this.demo.dataset.name = pose.name;
       this.demo.src = new URL(`./demos/${pose.name}.jpg`, import.meta.url);
@@ -398,6 +449,7 @@ class ExerciseTimer {
 
   start() {
     if (this.running) return;
+    window.cancelAnimationFrame(this.frame);
     if (this.phaseIndex >= this.plan.phases.length) {
       this.reset();
     }
@@ -408,10 +460,10 @@ class ExerciseTimer {
   }
 
   pause() {
+    window.cancelAnimationFrame(this.frame);
     if (!this.running) return;
     this.running = false;
     this.startButton.textContent = "Start";
-    window.cancelAnimationFrame(this.frame);
     this.render();
   }
 
@@ -497,7 +549,12 @@ export function initializeExerciseTimers(root = document) {
     const panel = cloneTemplate();
     const actions = exercise.querySelector(".actions");
     exercise.insertBefore(panel, actions);
-    new ExerciseTimer(panel, plan, exercise.dataset.timerId);
+    const timer = new ExerciseTimer(panel, plan, exercise.dataset.timerId);
+    const levels = exercise.querySelectorAll("[data-plan]");
+    levels.forEach(button => button.addEventListener("click", () => {
+      levels.forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+      timer.selectLevel(button.dataset.plan);
+    }));
   });
 }
 

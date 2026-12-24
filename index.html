@@ -446,6 +446,19 @@
       cursor: pointer;
     }
 
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 14px;
+    }
+
+    .levels button {
+      padding: 0;
+      font-size: 14px;
+    }
+
+    .levels button[aria-pressed="true"],
     .coach-button[data-action="start"] {
       border-color: var(--green);
       background: var(--green);
@@ -705,12 +718,19 @@
             <span class="tag">16:28-18:06</span>
           </div>
           <ol>
-            <li>Level 1 (guided below). Look straight ahead. Bring your palms together under your chin, fingers up. Lower them until you feel a light stretch, then raise them again.</li>
+            <li>Level 1. Look straight ahead. Bring your palms together under your chin, fingers up. Lower them until you feel a light stretch, then raise them again.</li>
             <li>Level 2. Keep your palms together in the lower position and slowly look left, then right.</li>
             <li>Level 3. Face forward and slide your joined hands left and right at the lower height.</li>
             <li>Level 4. Slide your hands left as you look right, then slide right as you look left.</li>
           </ol>
           <p class="dose"><strong>Dosage:</strong> 1-2 sets of 3-4 reps. Start 2-3 times per week, then build toward 4-5 times per week as tolerated. Keep discomfort or pain at or below 2/10. Use the lowest level that creates a gentle stretch around the elbow, forearm, palm, ring finger, or pinky.</p>
+          <p>Choose a level to preview it. Switching levels resets the timer.</p>
+          <div class="levels" role="group" aria-label="Preview an ulnar glide level">
+            <button class="coach-button" type="button" data-plan="ulnar" aria-pressed="true">Level 1</button>
+            <button class="coach-button" type="button" data-plan="ulnar-2" aria-pressed="false">Level 2</button>
+            <button class="coach-button" type="button" data-plan="ulnar-3" aria-pressed="false">Level 3</button>
+            <button class="coach-button" type="button" data-plan="ulnar-4" aria-pressed="false">Level 4</button>
+          </div>
           <div class="actions">
             <button class="clip-button" data-title="Ulnar Nerve Glide" data-time="16:28-18:06">Watch section</button>
           </div>
@@ -840,7 +860,7 @@
     </section>
   </template>
 
-  <script type="module" src="./exercise-timers.js?v=motion-2"></script>
+  <script type="module" src="./exercise-timers.js?v=motion-3"></script>
   <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const VIDEO_ID = "fuFyPHI4he4";
